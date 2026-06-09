@@ -1,0 +1,83 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/entrega/TYVS-Pruebas_Unitarias
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 58 items
+
+tests/test_carrito.py::TestProducto::test_producto_valido_se_crea_correctamente PASSED [  1%]
+tests/test_carrito.py::TestProducto::test_producto_con_datos_invalidos_lanza_error[-Laptop-100.0] PASSED [  3%]
+tests/test_carrito.py::TestProducto::test_producto_con_datos_invalidos_lanza_error[LAP-001--100.0] PASSED [  5%]
+tests/test_carrito.py::TestProducto::test_producto_con_datos_invalidos_lanza_error[LAP-001-Laptop-0] PASSED [  6%]
+tests/test_carrito.py::TestProducto::test_producto_con_datos_invalidos_lanza_error[LAP-001-Laptop--5.0] PASSED [  8%]
+tests/test_carrito.py::TestProducto::test_producto_con_datos_invalidos_lanza_error[LAP-001-Laptop-100] PASSED [ 10%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_producto_incrementa_cantidad_de_items PASSED [ 12%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_mismo_producto_suma_cantidades PASSED [ 13%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_con_cantidad_invalida_lanza_error[0] PASSED [ 15%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_con_cantidad_invalida_lanza_error[-1] PASSED [ 17%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_con_cantidad_invalida_lanza_error[1.5] PASSED [ 18%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_con_cantidad_invalida_lanza_error[2] PASSED [ 20%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_con_cantidad_invalida_lanza_error[True] PASSED [ 22%]
+tests/test_carrito.py::TestAgregarYQuitar::test_agregar_objeto_que_no_es_producto_lanza_error PASSED [ 24%]
+tests/test_carrito.py::TestAgregarYQuitar::test_quitar_producto_existente_lo_elimina PASSED [ 25%]
+tests/test_carrito.py::TestAgregarYQuitar::test_quitar_producto_inexistente_lanza_error PASSED [ 27%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_subtotal_suma_precio_por_cantidad PASSED [ 29%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_total_aplica_iva_sobre_subtotal PASSED [ 31%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_total_con_cupon_aplica_descuento_y_luego_iva PASSED [ 32%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_cupon_invalido_lanza_error PASSED [ 34%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_cupon_no_textual_lanza_error PASSED [ 36%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_cupon_es_insensible_a_mayusculas_y_espacios PASSED [ 37%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_total_de_carrito_vacio_es_cero PASSED [ 39%]
+tests/test_carrito.py::TestCalculosDelCarrito::test_carrito_con_iva_fuera_de_rango_lanza_error PASSED [ 41%]
+tests/test_cuenta.py::TestCreacionCuenta::test_cuenta_nueva_inicia_con_saldo_indicado PASSED [ 43%]
+tests/test_cuenta.py::TestCreacionCuenta::test_cuenta_sin_titular_lanza_valueerror PASSED [ 44%]
+tests/test_cuenta.py::TestCreacionCuenta::test_cuenta_con_saldo_negativo_lanza_montoinvalido PASSED [ 46%]
+tests/test_cuenta.py::TestDeposito::test_deposito_incrementa_el_saldo PASSED [ 48%]
+tests/test_cuenta.py::TestDeposito::test_deposito_con_monto_invalido_lanza_excepcion[0] PASSED [ 50%]
+tests/test_cuenta.py::TestDeposito::test_deposito_con_monto_invalido_lanza_excepcion[-5] PASSED [ 51%]
+tests/test_cuenta.py::TestDeposito::test_deposito_con_monto_invalido_lanza_excepcion[100] PASSED [ 53%]
+tests/test_cuenta.py::TestDeposito::test_deposito_con_monto_invalido_lanza_excepcion[True] PASSED [ 55%]
+tests/test_cuenta.py::TestDeposito::test_deposito_con_monto_invalido_lanza_excepcion[None] PASSED [ 56%]
+tests/test_cuenta.py::TestRetiro::test_retiro_descuenta_del_saldo PASSED [ 58%]
+tests/test_cuenta.py::TestRetiro::test_retiro_mayor_al_saldo_lanza_saldoinsuficiente PASSED [ 60%]
+tests/test_cuenta.py::TestRetiro::test_retiro_igual_al_saldo_deja_cuenta_en_cero PASSED [ 62%]
+tests/test_cuenta.py::TestTransferencia::test_transferencia_mueve_dinero_entre_cuentas PASSED [ 63%]
+tests/test_cuenta.py::TestTransferencia::test_transferencia_sin_saldo_no_modifica_destino PASSED [ 65%]
+tests/test_cuenta.py::TestTransferencia::test_transferencia_a_si_misma_lanza_error PASSED [ 67%]
+tests/test_cuenta.py::TestTransferencia::test_transferencia_a_destino_no_cuenta_lanza_typeerror PASSED [ 68%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_correcto_retorna_true[usuario@dominio.com] PASSED [ 70%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_correcto_retorna_true[nombre.apellido@empresa.co] PASSED [ 72%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_correcto_retorna_true[user_123@sub.dominio.org] PASSED [ 74%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_correcto_retorna_true[  con.espacios@dominio.com  ] PASSED [ 75%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[] PASSED [ 77%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[sin-arroba.com] PASSED [ 79%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[@dominio.com] PASSED [ 81%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[usuario@] PASSED [ 82%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[usuario@dominio] PASSED [ 84%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[usuario @dominio.com] PASSED [ 86%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[None] PASSED [ 87%]
+tests/test_validadores.py::TestEsEmailValido::test_email_con_formato_incorrecto_retorna_false[12345] PASSED [ 89%]
+tests/test_validadores.py::TestFuerzaContrasena::test_contrasena_completa_es_fuerte PASSED [ 91%]
+tests/test_validadores.py::TestFuerzaContrasena::test_contrasena_con_dos_criterios_es_media PASSED [ 93%]
+tests/test_validadores.py::TestFuerzaContrasena::test_contrasena_simple_es_debil PASSED [ 94%]
+tests/test_validadores.py::TestFuerzaContrasena::test_contrasena_no_textual_lanza_typeerror PASSED [ 96%]
+tests/test_validadores.py::TestNormalizarTexto::test_texto_con_espacios_extra_se_colapsa PASSED [ 98%]
+tests/test_validadores.py::TestNormalizarTexto::test_texto_no_textual_lanza_typeerror PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+src/tienda/__init__.py          1      0   100%
+src/tienda/carrito.py          63      0   100%
+src/tienda/cuenta.py           44      0   100%
+src/tienda/validadores.py      31      0   100%
+---------------------------------------------------------
+TOTAL                         139      0   100%
+Coverage HTML written to dir docs/cobertura_html
+Coverage XML written to file docs/coverage.xml
+Required test coverage of 75% reached. Total coverage: 100.00%
+============================== 58 passed in 0.26s ==============================

@@ -1,0 +1,4 @@
+# Dependencias para ejecutar las pruebas unitarias y medir cobertura.
+# Se usan rangos (no versiones exactas) para evitar fallos de resolución en CI.
+pytest>=7.4
+pytest-cov>=4.1

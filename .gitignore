@@ -1,0 +1,23 @@
+# Bytecode de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Artefactos de cobertura (se regeneran al correr las pruebas)
+.coverage
+.coverage.*
+htmlcov/
+
+# Caché de pytest
+.pytest_cache/
+
+# IDE / editores
+.idea/
+.vscode/
+*.swp
+.DS_Store
