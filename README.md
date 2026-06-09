@@ -13,13 +13,13 @@ de control de versiones.
 
 ## 1. Conceptos evidenciados
 
-| Concepto | Dónde se evidencia |
-|----------|--------------------|
-| **Verificación** ("¿construimos bien el producto?") | Pruebas unitarias por componente que comprueban que cada unidad cumple su especificación |
-| **Validación** ("¿construimos el producto correcto?") | Escenarios *Given–When–Then* que describen el comportamiento esperado del negocio |
-| **Aseguramiento de la calidad** | Cobertura ≥ 75 % automatizada, pipeline CI que bloquea regresiones, documentación y trazabilidad |
-| **TDD / AAA / Given–When–Then** | `docs/01_TDD_AAA_GWT.md` |
-| **Trazabilidad** | `docs/02_matriz_trazabilidad.md` |
+| Concepto                                              | Dónde se evidencia                                                                               |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Verificación** ("¿construimos bien el producto?")   | Pruebas unitarias por componente que comprueban que cada unidad cumple su especificación         |
+| **Validación** ("¿construimos el producto correcto?") | Escenarios _Given–When–Then_ que describen el comportamiento esperado del negocio                |
+| **Aseguramiento de la calidad**                       | Cobertura ≥ 75 % automatizada, pipeline CI que bloquea regresiones, documentación y trazabilidad |
+| **TDD / AAA / Given–When–Then**                       | `docs/01_TDD_AAA_GWT.md`                                                                         |
+| **Trazabilidad**                                      | `docs/02_matriz_trazabilidad.md`                                                                 |
 
 ---
 
@@ -55,6 +55,7 @@ TYVS-Pruebas_Unitarias/
 ## 3. Cómo ejecutarlo localmente
 
 ### Requisitos
+
 - Python 3.10 o superior (probado en 3.12).
 
 ### Pasos
@@ -75,6 +76,7 @@ pytest
 ```
 
 `pytest` ya está preconfigurado en `pytest.ini`, por lo que el comando anterior:
+
 - ejecuta las 58 pruebas,
 - muestra la cobertura en la terminal (con líneas faltantes),
 - genera el reporte HTML en `docs/cobertura_html/index.html`,
@@ -101,27 +103,12 @@ pytest -q                          # salida resumida
 
 ## 4. Criterios de la rúbrica y dónde se cumplen
 
-| Criterio (rúbrica U3) | Cumplimiento |
-|-----------------------|--------------|
-| Diseño y calidad de las pruebas (TDD, AAA, Given–When–Then) | `tests/` + `docs/01_TDD_AAA_GWT.md` |
-| Implementación funcional de la automatización | 58 pruebas que se ejecutan sin falsos positivos/negativos (`docs/log_ejecucion_pruebas.txt`) |
-| Estructura e integración del repositorio en GitHub | Estructura modular `src` / `tests` / `docs` + workflow CI |
-| Métricas de cobertura de código (> 75 %) | **100 %** — `pytest.ini` con `--cov-fail-under=75`, reportes en `docs/` |
-| Documentación y trazabilidad | Este README + `docs/02_matriz_trazabilidad.md` |
+| Criterio (rúbrica U3)                                       | Cumplimiento                                                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Diseño y calidad de las pruebas (TDD, AAA, Given–When–Then) | `tests/` + `docs/01_TDD_AAA_GWT.md`                                                          |
+| Implementación funcional de la automatización               | 58 pruebas que se ejecutan sin falsos positivos/negativos (`docs/log_ejecucion_pruebas.txt`) |
+| Estructura e integración del repositorio en GitHub          | Estructura modular `src` / `tests` / `docs` + workflow CI                                    |
+| Métricas de cobertura de código (> 75 %)                    | **100 %** — `pytest.ini` con `--cov-fail-under=75`, reportes en `docs/`                      |
+| Documentación y trazabilidad                                | Este README + `docs/02_matriz_trazabilidad.md`                                               |
 
 ---
-
-## 5. Subirlo a GitHub
-
-```bash
-git init
-git add .
-git commit -m "Pruebas unitarias TYVS U3: TDD, AAA, GWT y cobertura 100%"
-git branch -M main
-git remote add origin https://github.com/<tu-usuario>/TYVS-Pruebas_Unitarias.git
-git push -u origin main
-```
-
-Al hacer push, el workflow `.github/workflows/ci.yml` ejecutará automáticamente las
-pruebas en GitHub (Python 3.10, 3.11 y 3.12) y publicará el reporte de cobertura
-como artefacto.
